@@ -1,9 +1,144 @@
-<nav>
-    <a href="#">Home</a>
+<nav id="mainNavbar" class="navbar fixed-top">
+    <div class="container-fluid px-3 px-md-4 px-lg-5">
+
+    <!-- Navigation links -->
+    <div class="d-flex gap-2 gap-md-3 align-items-center">
+        <a href="/" class="nav-link nav-item-custom">Home</a>
+        <a href="/contact" class="nav-link nav-item-custom">Contact</a>
+    </div>
+
+    <!-- Search bar -->
+    <form class="d-flex ms-2 ms-md-auto search-form" role="search">
+        <input
+            class="form-control search-input"
+            type="search"
+            placeholder="Search..."
+            aria-label="Search the library"
+        />
+
+        <button class="btn search-button" type="submit" aria-label="Search">
+            <i class="bi bi-search"></i>
+        </button>
+    </form>
+
+</div>
+
 </nav>
 
 <style>
-    nav{
-        padding: 20px;
+    /* Main navbar */
+    #mainNavbar {
+        padding: 0.75rem 0;
+        background-color: transparent;
+        transition: background-color 0.4s ease,
+                    padding 0.4s ease,
+                    box-shadow 0.4s ease;
+    }
+
+    #mainNavbar.scrolled {
+        background-color: rgba(48, 29, 24, 0.97);
+        padding: 0.55rem 0;
+        box-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Navigation links */
+    .nav-item-custom {
+        color: rgba(245, 231, 210, 0.75);
+        font-size: 0.85rem;
+        letter-spacing: 0.03em;
+        white-space: nowrap;
+        transition: color 0.3s ease;
+    }
+
+    .nav-item-custom:hover {
+        color: #f5e7d2;
+    }
+
+    /* Search bar */
+    .search-form {
+        flex: 1;
+        max-width: 350px;
+        min-width: 0;
+    }
+
+    .search-input {
+        min-width: 0;
+        background-color: rgba(245, 231, 210, 0.12);
+        border: 1px solid rgba(245, 231, 210, 0.25);
+        border-radius: 6px 0 0 6px;
+        color: #f5e7d2;
+        font-size: 0.9rem;
+    }
+
+    .search-input::placeholder {
+        color: rgba(245, 231, 210, 0.6);
+    }
+
+    .search-input:focus {
+        background-color: rgba(245, 231, 210, 0.18);
+        border-color: #b18a64;
+        color: #f5e7d2;
+        box-shadow: none;
+    }
+
+    .search-button {
+        background-color: transparent;
+        color: rgba(245, 231, 210, 0.75);
+        border: 1px solid rgba(245, 231, 210, 0.25);
+        border-radius: 0 6px 6px 0;
+        padding: 0.375rem 0.7rem;
+        transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    .search-button:hover {
+        background-color: rgba(101, 68, 53, 0.7);
+        color: #fff;
+    }
+
+    #mainNavbar.scrolled .search-button {
+        background-color: #654435;
+        border-color: #654435;
+        color: #f5e7d2;
+    }
+
+    /* Larger screens */
+    @media (min-width: 768px) {
+        #mainNavbar {
+            padding: 1rem 0;
+        }
+
+        #mainNavbar.scrolled {
+            padding: 0.7rem 0;
+        }
+
+        .nav-item-custom {
+            font-size: 0.95rem;
+        }
+
+        .search-input {
+            font-size: 1rem;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #mainNavbar,
+        .nav-item-custom {
+            transition: none;
+        }
     }
 </style>
+
+<script>
+    const navbar = document.getElementById('mainNavbar');
+
+    function updateNavbar() {
+        if (window.scrollY > 50) {
+            navbar?.classList.add('scrolled');
+        } else {
+            navbar?.classList.remove('scrolled');
+        }
+    }
+
+    window.addEventListener('scroll', updateNavbar);
+    updateNavbar();
+</script>
