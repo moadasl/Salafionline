@@ -1,0 +1,109 @@
+---
+interface Props {
+    name: string;
+    url: string;
+    categories?: string[];
+}
+
+const {
+    name,
+    url,
+    categories = ["Website"]
+} = Astro.props;
+---
+
+<div class="card website-card">
+    <div class="card-body d-flex align-items-center gap-3">
+
+        <!-- Website information -->
+        <div class="flex-grow-1 min-width-0">
+            <h5 class="card-title mb-1">{name}</h5>
+            <p class="card-text website-url mb-2">{url}</p>
+
+            <!-- Categories -->
+            <div class="d-flex flex-wrap gap-2">
+                {categories.map((category) => (
+                    <span class="badge category-tag">{category}</span>
+                ))}
+            </div>
+        </div>
+
+        <!-- Visit button -->
+        <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn visit-button flex-shrink-0"
+        >
+            Visit <i class="bi bi-arrow-up-right ms-1"></i>
+        </a>
+
+    </div>
+</div>
+
+<style>
+    .website-card {
+        background-color: #38251f;
+        border: 1px solid rgba(245, 231, 210, 0.12);
+        border-radius: 8px;
+        color: #f5e7d2;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+        width: 100%;
+    }
+
+    .website-card:hover {
+        background-color: #422c24;
+        border-color: rgba(245, 231, 210, 0.25);
+    }
+
+    .card-title {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 1.1rem;
+        font-weight: 500;
+    }
+
+    .website-url {
+        color: rgba(245, 231, 210, 0.55);
+        font-size: 0.85rem;
+        overflow-wrap: anywhere;
+    }
+
+    .category-tag {
+        background-color: rgba(177, 138, 100, 0.15);
+        color: #d6b995;
+        border: 1px solid rgba(177, 138, 100, 0.25);
+        font-size: 0.7rem;
+        font-weight: 400;
+        padding: 0.35rem 0.55rem;
+    }
+
+    .visit-button {
+        background-color: #654435;
+        color: #f5e7d2;
+        border: 1px solid #80583f;
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+
+    .visit-button:hover {
+        background-color: #80583f;
+        border-color: #a17a5b;
+        color: white;
+    }
+
+    .min-width-0 {
+        min-width: 0;
+    }
+
+    @media (max-width: 400px) {
+        .card-body {
+            gap: 0.6rem !important;
+            padding: 0.85rem;
+        }
+
+        .visit-button {
+            font-size: 0.75rem;
+            padding: 0.35rem 0.5rem;
+        }
+    }
+</style>
