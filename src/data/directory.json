@@ -3,7 +3,8 @@
     "id": 1,
     "name": "Salafi Translations",
     "url": "https://salafitranslations.com",
-    "tags": ["Website", "Translations"]
+    "description":"Dedicated to translating the words of the scholars into English.",
+    "tags": ["Website", "Translations","English"]
   },
   {
     "id": 2,
@@ -15,6 +16,7 @@
     "id": 3,
     "name": "Browther",
     "url": "https://browther.devndin.com/en",
+    "description": "An Islamic alternative to your browser, developed by Devndin.",
     "tags": ["Website", "Browser"]
   }
 ]
