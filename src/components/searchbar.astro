@@ -1,0 +1,58 @@
+<form
+    class="hero-search d-flex mx-auto mt-4"
+    role="search"
+    action="/search/"
+    method="GET"
+>
+    <input
+        class="form-control search-input"
+        type="search"
+        name="q"
+        placeholder="Search for a title, name, link, keyword..."
+        aria-label="Search the directory"
+        value={new URLSearchParams(Astro.url.search).get("q") || ""}
+    />
+
+    <button class="btn search-button" type="submit" aria-label="Search">
+        <i class="bi bi-search"></i>
+    </button>
+</form>
+
+<style>
+    .hero-search {
+        max-width: 500px;
+        width: 100%;
+    }
+
+    .search-input {
+        background-color: rgba(245, 231, 210, 0.12);
+        border: 1px solid rgba(245, 231, 210, 0.3);
+        border-radius: 100px 0 0 100px;
+        color: #f5e7d2;
+        padding: 0.8rem 1rem;
+    }
+
+    .search-input::placeholder {
+        color: rgba(245, 231, 210, 0.6);
+    }
+
+    .search-input:focus {
+        background-color: rgba(245, 231, 210, 0.18);
+        border-color: #b18a64;
+        color: #f5e7d2;
+        box-shadow: none;
+    }
+
+    .search-button {
+        background-color: #654435;
+        color: #f5e7d2;
+        border: 1px solid #654435;
+        border-radius: 0 100px 100px 0;
+        padding: 0.5rem 1.1rem;
+    }
+
+    .search-button:hover {
+        background-color: #80583f;
+        color: white;
+    }
+</style>

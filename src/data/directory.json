@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "Salafi Translations",
+    "url": "https://salafitranslations.com",
+    "tags": ["Website", "Translations"]
+  },
+  {
+    "id": 2,
+    "name": "SalafiTube",
+    "url": "https://salafitube.net",
+    "tags": ["Website", "Recordings"]
+  },
+  {
+    "id": 3,
+    "name": "Browther",
+    "url": "https://browther.devndin.com/en",
+    "tags": ["Website", "Browser"]
+  }
+]

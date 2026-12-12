@@ -1,0 +1,80 @@
+---
+import Basic from "../../layouts/basic.astro";
+import Webcard from "../../components/webcard.astro";
+import directory from "../../data/directory.json";
+import Navbar from "../../components/navbar.astro";
+---
+<Basic title="Search | Salafi Directory">
+    <Navbar fade={false}/>
+    <div class="container my-5">
+
+        <div style="padding-bottom: 50px;"></div>
+
+        <h1 class="mb-2">Search Results</h1>
+
+        <p class="text-muted" id="search-query"></p>
+
+        <div class="row g-3" id="search-results">
+
+            {directory.map((entry) => (
+                <div class="col-12 search-result-item">
+                    <Webcard {...entry} />
+                </div>
+            ))}
+
+        </div>
+
+        <div id="no-results" class="text-center mt-5" hidden>
+            <h4>No results found</h4>
+            <p>Try searching for a different name or tag.</p>
+        </div>
+
+    </div>
+    
+</Basic>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const query = (params.get("q") || "").trim().toLowerCase();
+
+    const results = document.querySelectorAll(".search-result-item");
+    const queryDisplay = document.querySelector("#search-query");
+    const noResults = document.querySelector<HTMLElement>("#no-results");
+
+    let matchCount = 0;
+
+    // Display the search query
+    if (queryDisplay) {
+        queryDisplay.textContent = query
+            ? `Results for "${params.get("q")}"`
+            : "Enter a search term to find relevant resources.";
+    }
+
+    // Search through every card
+    results.forEach((result) => {
+
+        const card = result.querySelector<HTMLElement>(".website-card");
+
+        const name = card?.dataset.searchName || "";
+        const tags = card?.dataset.searchTags || "";
+
+        // Match either the name OR any tag
+        const matches =
+            query !== "" &&
+            (name.includes(query) || tags.includes(query));
+
+        // Show or hide the card
+        (result as HTMLElement).hidden = !matches;
+
+        if (matches) {
+            matchCount++;
+        }
+
+    });
+
+    // Show message if no results were found
+    if (noResults) {
+        noResults.hidden = matchCount !== 0;
+    }
+
+</script>

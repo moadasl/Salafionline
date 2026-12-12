@@ -1,39 +1,28 @@
 ---
 import Basic from "../layouts/basic.astro";
-import Navbar from "../components/navbar.astro";
 import Hero from "../components/hero.astro";
 import Webcard from "../components/webcard.astro";
+import directory from "../data/directory.json";
+import Navbar from "../components/navbar.astro";
 ---
 
 <Basic title="Salafi Online Directory">
-	<Navbar/>
-
+<Navbar fade={true}/>
 	<Hero/>
 
 	<div class="container my-5">
 
 		<div class="row g-3">
 
-			<div class="col-12">
-				<Webcard
-					name="Salafi Translations"
-					url="https://www.salafitranslations.com"
-					categories={["Website", "Translations"]}
-				/>
-			</div>
-
-
-			<div class="col-12">
-				<Webcard
-					name="SalafiTube"
-					url="https://salafitube.net"
-					categories={["Website", "Recordings"]}
-				/>
-			</div>
+			{directory.map((entry) => (
+				<div class="col-12">
+					<Webcard {...entry} />
+				</div>
+			))}
 
 		</div>
 
-	</div>
+</div>
 
 	
 	<div style="padding-bottom: 5000px;"></div>
