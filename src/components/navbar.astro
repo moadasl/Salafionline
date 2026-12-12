@@ -21,7 +21,7 @@ const { fade = false } = Astro.props;
         <form
             class="d-flex ms-2 ms-md-auto search-form"
             role="search"
-            action="Salafionline/search/"
+            action={`${import.meta.env.BASE_URL}search/`}
             method="GET"
         >
             <input
