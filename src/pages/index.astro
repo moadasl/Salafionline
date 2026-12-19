@@ -13,78 +13,86 @@ import Navbar from "../components/navbar.astro";
 	<section class="directory-layout">
 
 		<!-- Sidebar -->
-		<aside class="directory-sidebar">
+	<aside class="directory-sidebar">
 
-			<h5 class="sidebar-heading">Type</h5>
+		<h5 class="sidebar-heading">Type</h5>
 
-			<div class="sidebar-types">
+		<div class="sidebar-categories">
 
-				<div class="form-check">
-					<input class="form-check-input" type="checkbox" id="websites">
-					<label class="form-check-label" for="websites">Websites</label>
-				</div>
-
-				<div class="form-check">
-					<input class="form-check-input" type="checkbox" id="youtube">
-					<label class="form-check-label" for="youtube">YouTube</label>
-				</div>
-
-				<div class="form-check">
-					<input class="form-check-input" type="checkbox" id="youtube">
-					<label class="form-check-label" for="youtube">Telegram</label>
-				</div>
-
-			</div>
-			
-			<br><br>
-
-			<h5 class="sidebar-heading">Content</h5>
-
-			<div class="sidebar-types">
-
-				<div class="form-check">
-					<input class="form-check-input" type="checkbox" id="websites">
-					<label class="form-check-label" for="websites">Translations</label>
-				</div>
-
-				<div class="form-check">
-					<input class="form-check-input" type="checkbox" id="scholars">
-					<label class="form-check-label" for="scholars">Scholars</label>
-				</div>
-
-				<div class="form-check">
-					<input class="form-check-input" type="checkbox" id="students">
-					<label class="form-check-label" for="students">Students of Knowledge</label>
-				</div>
-
-				<div class="form-check">
-					<input class="form-check-input" type="checkbox" id="youtube">
-					<label class="form-check-label" for="youtube">Recordings</label>
-				</div>
-
+			<div class="form-check">
+				<input class="form-check-input filter-checkbox" type="checkbox"
+					id="filter-websites" value="websites" data-group="type">
+				<label class="form-check-label" for="filter-websites">Websites</label>
 			</div>
 
-			<hr>
-
-			<h5 class="sidebar-heading">Other</h5>
-
-			<!-- Space for future buttons -->
-			<div class="sidebar-buttons">
-				<button class="btn sidebar-button">About the Directory</button>
+			<div class="form-check">
+				<input class="form-check-input filter-checkbox" type="checkbox"
+					id="filter-youtube" value="youtube" data-group="type">
+				<label class="form-check-label" for="filter-youtube">YouTube</label>
 			</div>
 
-		</aside>
+			<div class="form-check">
+				<input class="form-check-input filter-checkbox" type="checkbox"
+					id="filter-telegram" value="telegram" data-group="type">
+				<label class="form-check-label" for="filter-telegram">Telegram</label>
+			</div>
+
+		</div>
+
+		<br><br>
+
+		<h5 class="sidebar-heading">Content</h5>
+
+		<div class="sidebar-categories">
+
+			<div class="form-check">
+				<input class="form-check-input filter-checkbox" type="checkbox"
+					id="filter-translations" value="translations" data-group="content">
+				<label class="form-check-label" for="filter-translations">Translations</label>
+			</div>
+
+			<div class="form-check">
+				<input class="form-check-input filter-checkbox" type="checkbox"
+					id="filter-scholars" value="scholars" data-group="content">
+				<label class="form-check-label" for="filter-scholars">Scholars</label>
+			</div>
+
+			<div class="form-check">
+				<input class="form-check-input filter-checkbox" type="checkbox"
+					id="filter-students" value="students" data-group="content">
+				<label class="form-check-label" for="filter-students">Students of Knowledge</label>
+			</div>
+
+			<div class="form-check">
+				<input class="form-check-input filter-checkbox" type="checkbox"
+					id="filter-recordings" value="recordings" data-group="content">
+				<label class="form-check-label" for="filter-recordings">Recordings</label>
+			</div>
+
+		</div>
+
+		<hr>
+
+		<h5 class="sidebar-heading">Other</h5>
+
+		<div class="sidebar-buttons">
+			<button class="btn sidebar-button">About the Directory</button>
+		</div>
+
+	</aside>
 
 
-		<!-- Main directory content -->
 		<main class="directory-main">
 
 			<div class="directory-content">
 
-				<div class="row g-3">
+				<div class="row g-3" id="directory-cards">
 
 					{directory.map((entry) => (
-						<div class="col-12">
+						<div
+							class="col-12 directory-entry"
+							data-tags={JSON.stringify(entry.tags ?? [])}
+						>
 							<Webcard {...entry} />
 						</div>
 					))}
@@ -96,13 +104,107 @@ import Navbar from "../components/navbar.astro";
 		</main>
 
 	</section>
+
+	<script>
+		const checkboxes = document.querySelectorAll<HTMLInputElement>(
+			".filter-checkbox"
+		);
+
+		const cards = document.querySelectorAll<HTMLElement>(
+			".directory-entry"
+		);
+
+		// Convert tags into a consistent format
+		function normalise(tag: string): string {
+			return tag.toLowerCase().trim();
+		}
+
+		// Map checkbox values to the corresponding JSON tags
+		const tagAliases: Record<string, string[]> = {
+			websites: ["website", "websites"],
+			youtube: ["youtube"],
+			telegram: ["telegram"],
+
+			translations: ["translation", "translations"],
+			scholars: ["scholar", "scholars"],
+			students: ["student", "students", "students of knowledge"],
+			recordings: ["recording", "recordings"]
+		};
+
+		function filterCards() {
+
+			// Get selected filters, separated by group
+			const selectedTypes = Array.from(checkboxes)
+				.filter(box => box.checked && box.dataset.group === "type")
+				.map(box => box.value);
+
+			const selectedContent = Array.from(checkboxes)
+				.filter(box => box.checked && box.dataset.group === "content")
+				.map(box => box.value);
+
+			cards.forEach(card => {
+
+				// Retrieve the card's JSON tags
+				const tags: string[] = JSON.parse(card.dataset.tags ?? "[]")
+					.map(normalise);
+
+				// Check whether the card matches a selected filter
+				function matchesFilter(filter: string): boolean {
+					const acceptedTags = tagAliases[filter] ?? [filter];
+
+					return acceptedTags.some(tag => tags.includes(tag));
+				}
+
+				// OR logic within each filter group
+				const matchesType =
+					selectedTypes.length === 0 ||
+					selectedTypes.some(matchesFilter);
+
+				const matchesContent =
+					selectedContent.length === 0 ||
+					selectedContent.some(matchesFilter);
+
+				// AND logic between filter groups
+				card.classList.toggle(
+					"filtered-out",
+					!(matchesType && matchesContent)
+				);
+			});
+		}
+
+		// Apply filtering whenever a checkbox changes
+		checkboxes.forEach(checkbox => {
+			checkbox.addEventListener("change", filterCards);
+		});
+
+		// Allow clicking a card tag to activate its corresponding filter
+		const categoryTags = document.querySelectorAll<HTMLElement>(".category-tag");
+
+		categoryTags.forEach(tag => {
+			tag.addEventListener("click", () => {
+
+				const clickedTag = normalise(tag.dataset.tag ?? "");
+
+				// Find the checkbox corresponding to this tag
+				const checkbox = Array.from(checkboxes).find(box => {
+					const acceptedTags = tagAliases[box.value] ?? [box.value];
+					return acceptedTags.map(normalise).includes(clickedTag);
+				});
+
+				if (checkbox) {
+					checkbox.checked = true;
+					filterCards();
+				}
+			});
+		});
+	</script>
 </Basic>
 <style>
 	/* Overall layout */
 	.directory-layout {
 		display: flex;
 		align-items: stretch;
-		background-color: #211612;
+		background-color: #E5E6DA;
 		min-height: 100vh;
 	}
 
@@ -112,7 +214,7 @@ import Navbar from "../components/navbar.astro";
 		min-width: 250px;
 
 		padding: 2rem 1.5rem;
-		background-color: #301d18;
+		background-color: #65452F;
 		border-right: 1px solid rgba(245, 231, 210, 0.12);
 
 		color: #f5e7d2;
@@ -120,18 +222,18 @@ import Navbar from "../components/navbar.astro";
 
 	.sidebar-heading {
 		font-family: Georgia, 'Times New Roman', serif;
-		font-size: 1.1rem;
+		font-size: 1.4rem;
 		font-weight: 400;
 		margin-bottom: 1.2rem;
 	}
 
 	.sidebar-categories .form-check {
-		margin-bottom: 0.8rem;
+		margin-bottom: 0.2rem;
 	}
 
 	.sidebar-categories .form-check-label {
 		color: rgba(245, 231, 210, 0.75);
-		font-size: 0.9rem;
+		font-size: 1rem;
 		cursor: pointer;
 	}
 
@@ -141,8 +243,8 @@ import Navbar from "../components/navbar.astro";
 	}
 
 	.sidebar-categories .form-check-input:checked {
-		background-color: #80583f;
-		border-color: #80583f;
+		background-color: #626C46;
+		border-color: #626C46;
 	}
 
 	.directory-sidebar hr {
@@ -172,6 +274,9 @@ import Navbar from "../components/navbar.astro";
 	.directory-content {
 		max-width: 950px;
 		margin: 0 auto;
+	}
+	.directory-entry.filtered-out {
+  	  	display: none !important;
 	}
 
 	/* Mobile adjustments */

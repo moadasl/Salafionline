@@ -39,7 +39,14 @@ const {
             <!-- Tags -->
             <div class="d-flex flex-wrap gap-2">
                 {tags.map((tag) => (
-                    <span class="badge category-tag">{tag}</span>
+                    <span
+                        class="badge category-tag"
+                        data-tag={tag.toLowerCase().trim()}
+                        role="button"
+                        title={`Filter by ${tag}`}
+                    >
+                        {tag}
+                    </span>
                 ))}
             </div>
         </div>
@@ -58,73 +65,61 @@ const {
 </div>
 
 <style>
-    .website-card {
-        background-color: #38251f;
-        border: 1px solid rgba(245, 231, 210, 0.12);
-        border-radius: 8px;
-        color: #f5e7d2;
-        transition: border-color 0.2s ease, background-color 0.2s ease;
-        width: 100%;
-    }
+.website-card {
+    background-color: #C8C5A5;
+    border: 1px solid #AAA580;
+    border-radius: 8px;
+    color: #29251D;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+    width: 100%;
+}
 
-    .website-card:hover {
-        background-color: #422c24;
-        border-color: rgba(245, 231, 210, 0.25);
-    }
+.website-card:hover {
+    background-color: #D4D0B2;
+    border-color: #746B43;
+}
 
-    .card-title {
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-        font-size: 1.4rem;
-        font-weight: 500;
-    }
+.card-title {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #302319;
+}
 
-    .website-description {
-        color: rgba(245, 231, 210, 0.8);
-        font-size: 0.9rem;
-    }
+.website-description {
+    color: #393528;
+    font-size: 0.9rem;
+    font-weight: 400;
+}
 
-    .website-url {
-        color: rgba(245, 231, 210, 0.55);
-        font-size: 0.85rem;
-        overflow-wrap: anywhere;
-    }
+.website-url {
+    color: #414A2D;
+    font-size: 0.85rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
 
-    .category-tag {
-        background-color: rgba(177, 138, 100, 0.15);
-        color: #d6b995;
-        border: 1px solid rgba(177, 138, 100, 0.25);
-        font-size: 0.7rem;
-        font-weight: 400;
-        padding: 0.35rem 0.55rem;
-    }
+.category-tag {
+    background-color: #A6A77C;
+    color: #292F20;
+    border: 1px solid #85875D;
+    font-size: 0.7rem;
+    font-weight: 500;
+    padding: 0.35rem 0.55rem;
+}
 
-    .visit-button {
-        background-color: #654435;
-        color: #f5e7d2;
-        border: 1px solid #80583f;
-        font-size: 0.85rem;
-        white-space: nowrap;
-    }
+.visit-button {
+    background-color: #65452F;
+    color: #FFF8E9;
+    border: 1px solid #65452F;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
 
-    .visit-button:hover {
-        background-color: #80583f;
-        border-color: #a17a5b;
-        color: white;
-    }
-
-    .min-width-0 {
-        min-width: 0;
-    }
-
-    @media (max-width: 400px) {
-        .card-body {
-            gap: 0.6rem !important;
-            padding: 0.85rem;
-        }
-
-        .visit-button {
-            font-size: 0.75rem;
-            padding: 0.35rem 0.5rem;
-        }
-    }
+.visit-button:hover {
+    background-color: #414B37;
+    border-color: #414B37;
+    color: #FFFFFF;
+}
 </style>
