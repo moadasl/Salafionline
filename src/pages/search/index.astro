@@ -41,6 +41,9 @@ import Navbar from "../../components/navbar.astro";
     const queryDisplay = document.querySelector("#search-query");
     const noResults = document.querySelector<HTMLElement>("#no-results");
 
+    // Split search query into individual words
+    const queryWords: string[] = query.match(/[\p{L}\p{N}]+/gu) || [];
+
     let matchCount = 0;
 
     // Display the search query
@@ -57,11 +60,19 @@ import Navbar from "../../components/navbar.astro";
 
         const name = card?.dataset.searchName || "";
         const tags = card?.dataset.searchTags || "";
+        const description = card?.dataset.searchDescription || "";
 
-        // Match either the name OR any tag
+        // Split description into individual words
+        const descriptionWords: string[] = description.match(/[\p{L}\p{N}]+/gu) || [];
+
+        // Match either the name, tags, OR any complete word in the description
         const matches =
             query !== "" &&
-            (name.includes(query) || tags.includes(query));
+            (
+                name.includes(query) ||
+                tags.includes(query) ||
+                queryWords.some(word => descriptionWords.includes(word))
+            );
 
         // Show or hide the card
         (result as HTMLElement).hidden = !matches;

@@ -14,12 +14,30 @@ const {
     url,
     tags = ["Website"]
 } = Astro.props;
----
 
-<div 
-    class="card website-card" 
-    data-search-name={name.toLowerCase()} 
+// Determine the card theme using resource type tags only.
+const normalisedTags = tags.map(tag => tag.toLowerCase().trim());
+
+let cardTheme = "theme-default";
+
+if (normalisedTags.includes("youtube")) {
+    cardTheme = "theme-youtube";
+} else if (normalisedTags.includes("telegram")) {
+    cardTheme = "theme-telegram";
+} else if (normalisedTags.includes("whatsapp")) {
+    cardTheme = "theme-whatsapp";
+} else if (
+    normalisedTags.includes("masjid") ||
+    normalisedTags.includes("mosque")
+) {
+    cardTheme = "theme-masjid";
+}
+---
+<div
+    class={`card website-card ${cardTheme}`}
+    data-search-name={name.toLowerCase()}
     data-search-tags={tags.join(" ").toLowerCase()}
+    data-search-description={description?.toLowerCase() || ""}
 >
 
     <div class="card-body">
@@ -70,28 +88,57 @@ const {
 
 
 <style>
+/* =========================================
+   DEFAULT COLOUR SCHEME
+   ========================================= */
+
 .website-card {
-    background-color: #C8C5A5;
-    border: 1px solid #AAA580;
-    border-radius: 8px;
-    color: #29251D;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
+    --card-bg: #C8C5A5;
+    --card-hover: #D4D0B2;
+    --card-border: #AAA580;
+    --card-accent: #746B43;
+
+    --tag-bg: #A6A77C;
+    --tag-border: #85875D;
+    --tag-text: #292F20;
+
+    --button-bg: #65452F;
+    --button-hover: #414B37;
+    --button-text: #FFF8E9;
+
     width: 100%;
     min-width: 0;
+
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 .website-card:hover {
-    background-color: #D4D0B2;
-    border-color: #746B43;
+    background-color: var(--card-hover);
+    border-color: var(--card-accent);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 
-/* Card layout */
+/* =========================================
+   CARD BODY AND LAYOUT
+   ========================================= */
+
+.website-card .card-body {
+    padding: 1.25rem 1.5rem;
+}
 
 .website-card-content {
     display: flex;
     align-items: center;
     gap: 1.25rem;
+
     min-width: 0;
 }
 
@@ -100,65 +147,138 @@ const {
     min-width: 0;
 }
 
-
-/* Website information */
-
-.card-title {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    font-size: 1.4rem;
+.website-card .card-title {
+    color: #302B24;
+    font-size: 1.3rem;
     font-weight: 600;
-    color: #302319;
     overflow-wrap: anywhere;
 }
 
 .website-description {
-    color: #393528;
-    font-size: 0.9rem;
-    font-weight: 400;
+    color: #484139;
+    font-size: 0.95rem;
+    line-height: 1.5;
     overflow-wrap: anywhere;
 }
 
 .website-url {
-    color: #414A2D;
+    color: #655B4E;
     font-size: 0.85rem;
-    font-weight: 500;
     overflow-wrap: anywhere;
 }
 
 
-/* Tags */
+/* =========================================
+   CATEGORY TAGS — DEFAULT
+   ========================================= */
 
 .category-tag {
-    background-color: #A6A77C;
-    color: #292F20;
-    border: 1px solid #85875D;
-    font-size: 0.7rem;
+    display: inline-block;
+
+    background-color: var(--tag-bg);
+    border: 1px solid var(--tag-border);
+    border-radius: 5px;
+
+    color: var(--tag-text);
+    font-size: 0.78rem;
     font-weight: 500;
-    padding: 0.35rem 0.55rem;
+
+    padding: 0.3rem 0.65rem;
+
     cursor: pointer;
+    transition: filter 0.2s ease;
+}
+
+.category-tag:hover {
+    filter: brightness(0.92);
 }
 
 
-/* Visit button */
+/* =========================================
+   PLATFORM TAG COLOURS
+   ========================================= */
 
-.visit-button {
-    background-color: #65452F;
-    color: #FFF8E9;
-    border: 1px solid #65452F;
-    font-size: 0.85rem;
-    white-space: nowrap;
-    flex-shrink: 0;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
+/* YouTube — official red */
+.category-tag[data-tag="youtube"] {
+    background-color: #FF0000;
+    border-color: #CC0000;
+    color: #FFFFFF;
 }
 
-.visit-button:hover {
-    background-color: #414B37;
-    border-color: #414B37;
+/* Telegram — official blue */
+.category-tag[data-tag="telegram"] {
+    background-color: #0088CC;
+    border-color: #0077B5;
+    color: #FFFFFF;
+}
+
+/* WhatsApp — official green */
+.category-tag[data-tag="whatsapp"] {
+    background-color: #25D366;
+    border-color: #1DA851;
     color: #FFFFFF;
 }
 
 
-/* Mobile layout */
+/* =========================================
+   VISIT BUTTON — DEFAULT
+   ========================================= */
+
+.visit-button {
+    flex-shrink: 0;
+    align-self: center;
+
+    background-color: var(--button-bg);
+    border: 1px solid var(--button-bg);
+    border-radius: 7px;
+
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 500;
+
+    padding: 0.55rem 1rem;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.visit-button:hover {
+    background-color: var(--button-hover);
+    border-color: var(--button-hover);
+    color: #FFFFFF;
+}
+
+
+/* =========================================
+   PLATFORM VISIT BUTTON COLOURS
+   ========================================= */
+
+/* YouTube — muted red */
+
+.theme-youtube .visit-button:hover {
+    background-color: #89413C;
+    border-color: #89413C;
+}
+
+
+
+.theme-telegram .visit-button:hover {
+    background-color: #3E6573;
+    border-color: #3E6573;
+}
+
+
+
+.theme-whatsapp .visit-button:hover {
+    background-color: #415D3A;
+    border-color: #415D3A;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
 
 @media (max-width: 576px) {
 
@@ -168,18 +288,19 @@ const {
         gap: 1rem;
     }
 
-    .card-title {
+    .website-card .card-body {
+        padding: 1.1rem;
+    }
+
+    .website-card .card-title {
         font-size: 1.2rem;
     }
 
     .visit-button {
         align-self: flex-end;
     }
-
 }
 
-
-/* Smaller mobile devices */
 
 @media (max-width: 360px) {
 
@@ -187,14 +308,13 @@ const {
         padding: 0.85rem;
     }
 
-    .card-title {
+    .website-card .card-title {
         font-size: 1.1rem;
     }
 
     .category-tag {
-        font-size: 0.65rem;
-        padding: 0.3rem 0.45rem;
+        font-size: 0.72rem;
+        padding: 0.25rem 0.5rem;
     }
-
 }
 </style>
