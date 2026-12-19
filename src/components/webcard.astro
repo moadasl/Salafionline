@@ -22,47 +22,52 @@ const {
     data-search-tags={tags.join(" ").toLowerCase()}
 >
 
-    <div class="card-body d-flex align-items-center gap-3">
+    <div class="card-body">
 
-        <!-- Website information -->
-        <div class="flex-grow-1 min-width-0">
-            <h5 class="card-title mb-1">{name}</h5>
+        <div class="website-card-content">
 
-            {description && (
-                <p class="card-text website-description mb-2">
-                    {description}
-                </p>
-            )}
+            <!-- Website information -->
+            <div class="website-info">
+                <h5 class="card-title mb-1">{name}</h5>
 
-            <p class="card-text website-url mb-2">{url}</p>
+                {description && (
+                    <p class="card-text website-description mb-2">
+                        {description}
+                    </p>
+                )}
 
-            <!-- Tags -->
-            <div class="d-flex flex-wrap gap-2">
-                {tags.map((tag) => (
-                    <span
-                        class="badge category-tag"
-                        data-tag={tag.toLowerCase().trim()}
-                        role="button"
-                        title={`Filter by ${tag}`}
-                    >
-                        {tag}
-                    </span>
-                ))}
+                <p class="card-text website-url mb-2">{url}</p>
+
+                <!-- Tags -->
+                <div class="d-flex flex-wrap gap-2">
+                    {tags.map((tag) => (
+                        <span
+                            class="badge category-tag"
+                            data-tag={tag.toLowerCase().trim()}
+                            role="button"
+                            title={`Filter by ${tag}`}
+                        >
+                            {tag}
+                        </span>
+                    ))}
+                </div>
             </div>
-        </div>
 
-        <!-- Visit button -->
-        <a
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn visit-button flex-shrink-0"
-        >
-            Visit <i class="bi bi-arrow-up-right ms-1"></i>
-        </a>
+            <!-- Visit button -->
+            <a
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn visit-button"
+            >
+                Visit <i class="bi bi-arrow-up-right ms-1"></i>
+            </a>
+
+        </div>
 
     </div>
 </div>
+
 
 <style>
 .website-card {
@@ -72,6 +77,7 @@ const {
     color: #29251D;
     transition: border-color 0.2s ease, background-color 0.2s ease;
     width: 100%;
+    min-width: 0;
 }
 
 .website-card:hover {
@@ -79,17 +85,37 @@ const {
     border-color: #746B43;
 }
 
+
+/* Card layout */
+
+.website-card-content {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    min-width: 0;
+}
+
+.website-info {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* Website information */
+
 .card-title {
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     font-size: 1.4rem;
     font-weight: 600;
     color: #302319;
+    overflow-wrap: anywhere;
 }
 
 .website-description {
     color: #393528;
     font-size: 0.9rem;
     font-weight: 400;
+    overflow-wrap: anywhere;
 }
 
 .website-url {
@@ -99,6 +125,9 @@ const {
     overflow-wrap: anywhere;
 }
 
+
+/* Tags */
+
 .category-tag {
     background-color: #A6A77C;
     color: #292F20;
@@ -106,7 +135,11 @@ const {
     font-size: 0.7rem;
     font-weight: 500;
     padding: 0.35rem 0.55rem;
+    cursor: pointer;
 }
+
+
+/* Visit button */
 
 .visit-button {
     background-color: #65452F;
@@ -114,6 +147,7 @@ const {
     border: 1px solid #65452F;
     font-size: 0.85rem;
     white-space: nowrap;
+    flex-shrink: 0;
     transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -121,5 +155,46 @@ const {
     background-color: #414B37;
     border-color: #414B37;
     color: #FFFFFF;
+}
+
+
+/* Mobile layout */
+
+@media (max-width: 576px) {
+
+    .website-card-content {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+    }
+
+    .card-title {
+        font-size: 1.2rem;
+    }
+
+    .visit-button {
+        align-self: flex-end;
+    }
+
+}
+
+
+/* Smaller mobile devices */
+
+@media (max-width: 360px) {
+
+    .website-card .card-body {
+        padding: 0.85rem;
+    }
+
+    .card-title {
+        font-size: 1.1rem;
+    }
+
+    .category-tag {
+        font-size: 0.65rem;
+        padding: 0.3rem 0.45rem;
+    }
+
 }
 </style>
